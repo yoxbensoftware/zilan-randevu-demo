@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Zilan Hastanesi admin ekranları salt-okunur müşteri demosu" />
+    <title>Zilan Hastanesi — Admin Ekranları Demosu</title>
+    <link rel="stylesheet" href="admin-demo.css" />
+</head>
+<body>
+    <div class="notice"><strong>SALT-OKUNUR ADMIN VİTRİNİ</strong><span>Giriş, kaydetme, silme, yayınlama ve gerçek veri işlemleri kapalıdır.</span></div>
+    <header>
+        <a href="../" class="brand"><img src="../assets/logo.png" alt="Zilan Hastanesi" /><span>İçerik Yönetimi<small>Müşteri değerlendirme demosu</small></span></a>
+        <nav><a href="../">Web sitesi</a><a href="../randevu/">Randevu</a><a href="../randevu/yonetim.html">Randevu yönetimi</a></nav>
+    </header>
+    <main>
+        <section class="hero">
+            <div><span class="kicker">Zilan Hastanesi</span><h1>Admin ekranları, tek ve anlaşılır çalışma düzeni.</h1><p>İçerik, menü, kategori ve medya yönetimini responsive bir yönetim kabuğunda inceleyin.</p></div>
+            <aside><strong>Güvenli vitrin</strong><span>Gerçek işlem yok</span><strong>Responsive yapı</strong><span>390 / 768 / 1440</span><strong>Sözleşme koruması</strong><span>Legacy Web Forms</span></aside>
+        </section>
+
+        <section class="modules" aria-label="Admin modülleri">
+            <article><b>01</b><strong>Denetim Masası</strong><span>Merkezi hızlı erişim</span></article>
+            <article><b>02</b><strong>Menü Yönetimi</strong><span>Sıra, yayın ve hiyerarşi</span></article>
+            <article><b>03</b><strong>İçerik Yönetimi</strong><span>Listeleme ve editör akışı</span></article>
+            <article><b>04</b><strong>Galeri Yönetimi</strong><span>Görsel ve medya organizasyonu</span></article>
+        </section>
+
+        <section class="viewer" aria-labelledby="viewer-title">
+            <div class="viewer-head"><div><span>Gerçek ekran görüntüleri</span><h2 id="viewer-title">Admin deneyimini inceleyin</h2></div><div class="tabs" role="tablist" aria-label="Admin ekranları"><button class="is-active" role="tab" aria-selected="true" data-shot="dashboard">Denetim Masası</button><button role="tab" aria-selected="false" data-shot="menu">Menü Yönetimi</button><button role="tab" aria-selected="false" data-shot="mobile">Mobil İçerik</button></div></div>
+            <figure><img id="admin-shot" src="../assets/admin-dashboard.png" alt="Zilan admin Denetim Masası ekranı" /><figcaption id="admin-caption">Denetim Masası — içerik yönetim modüllerine güvenli ve hızlı erişim.</figcaption></figure>
+        </section>
+
+        <section class="workflow">
+            <div><span>Ortak çalışma sözleşmesi</span><h2>Listele → seç → onayla → doğrula</h2></div>
+            <ol><li><b>1</b><strong>Modülü seç</strong><span>Sol menüden çalışma alanına geçin.</span></li><li><b>2</b><strong>Kaydı bulun</strong><span>Liste, filtre ve breadcrumb ile bağlamı koruyun.</span></li><li><b>3</b><strong>Eylemi doğrulayın</strong><span>Yayın, silme ve kaydetme öncesi kapsamı kontrol edin.</span></li><li><b>4</b><strong>Sonucu izleyin</strong><span>Geri bildirim ve canlı önizlemeyle sonucu doğrulayın.</span></li></ol>
+        </section>
+
+        <section class="boundary"><div><span>Demo sınırı</span><h2>Bu alanda gerçek admin oturumu açılmaz.</h2></div><ul><li>Gerçek kullanıcı veya parola girilmez.</li><li>DB, App_Data, Uploads veya canlı CMS verisi değiştirilmez.</li><li>Kaydet, sil, yayınla ve upload eylemleri ekran görüntüsünde yalnız örneklenir.</li><li>Randevu yönetimi için ayrı sentetik yönetim demosu kullanılabilir.</li></ul><a href="../randevu/yonetim.html">Randevu yönetimini aç →</a></section>
+    </main>
+    <footer><span>Zilan Hastanesi · Admin ekranları müşteri demosu</span><a href="../">Web demosuna dön</a></footer>
+    <script src="admin-demo.js"></script>
+</body>
+</html>

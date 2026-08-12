@@ -1,0 +1,164 @@
+﻿
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Zilan İç Randevu — Statik Müşteri Demosu</title>
+    <link rel="stylesheet" href="app.css?v=20260812-07" />
+</head>
+<body class="zr-body">
+    <div class="zr-public-demo-notice" role="note"><strong>STATİK MÜŞTERİ DEMOSU</strong><span>Gerçek hasta verisi toplamaz. Seçimler yalnız bu tarayıcıda tutulur; production sistemi değildir.</span></div>
+    <a class="zr-skip-link" href="#zr-main">Randevu seçimine geç</a>
+    <div class="zr-ambient zr-ambient--one" aria-hidden="true"></div>
+    <div class="zr-ambient zr-ambient--two" aria-hidden="true"></div>
+
+    <header class="zr-header">
+        <a class="zr-brand" href="./" aria-label="Zilan İç Randevu demo ana sayfa">
+            <span class="zr-brand__mark"><img src="logo.png" alt="Zilan Hastanesi" /></span>
+            <span class="zr-brand__copy"><strong>İç Randevu</strong><small>Sağlığınız için ayrılmış zaman</small></span>
+        </a>
+        <div class="zr-header__actions">
+            <a class="zr-prototype-badge" href="../">Web sitesi →</a>
+            <span class="zr-prototype-badge"><i aria-hidden="true"></i> Statik demo</span>
+            <a class="zr-prototype-badge zr-admin-link" id="zr-admin-link" href="yonetim.html">Yönetim demosu →</a>
+            <button class="zr-icon-button" type="button" id="zr-theme-button" aria-label="Görünümü değiştir" title="Görünümü değiştir">◐</button>
+            <button class="zr-account-button" type="button" id="zr-account-button"><span class="zr-account-button__avatar" aria-hidden="true">G</span><span><small>Hasta girişi</small><strong>Hesabım</strong></span></button>
+        </div>
+    </header>
+
+    <main id="zr-main" class="zr-shell" tabindex="-1">
+        <section class="zr-intro" aria-labelledby="zr-title">
+            <div class="zr-intro__copy">
+                <span class="zr-kicker"><i aria-hidden="true"></i> Akıllı randevu planlama</span>
+                <h1 id="zr-title">Size uygun zamanı<br /><em>birlikte bulalım.</em></h1>
+                <p>Doktorunuzu seçin, müsait saatleri tek bakışta görün. Seçtiğiniz zaman iki dakika boyunca yalnızca sizin için ayrılsın.</p>
+                <div class="zr-intro__assurances" aria-label="Randevu güvenceleri">
+                    <span><b>01</b> Gerçek zamanlı müsaitlik</span>
+                    <span><b>02</b> Güvenli slot tutma</span>
+                    <span><b>03</b> Kolay iptal ve takip</span>
+                </div>
+            </div>
+            <div class="zr-intro__pulse" aria-hidden="true">
+                <div class="zr-pulse-ring zr-pulse-ring--outer"></div>
+                <div class="zr-pulse-ring zr-pulse-ring--middle"></div>
+                <div class="zr-pulse-core"><strong id="zr-pulse-count">—</strong><small>müsait<br />zaman</small></div>
+                <span class="zr-pulse-dot zr-pulse-dot--one"></span><span class="zr-pulse-dot zr-pulse-dot--two"></span><span class="zr-pulse-dot zr-pulse-dot--three"></span>
+            </div>
+        </section>
+
+        <section id="zr-workspace" class="zr-workspace" aria-label="Randevu planlama alanı">
+            <ol class="zr-stepper" aria-label="Randevu adımları">
+                <li class="is-active" data-zr-step="1"><span>1</span><b>Doktor</b><small>Uzmanınızı seçin</small></li>
+                <li data-zr-step="2"><span>2</span><b>Tarih</b><small>Uygun günü bulun</small></li>
+                <li data-zr-step="3"><span>3</span><b>Saat</b><small>Slotunuzu ayırın</small></li>
+                <li data-zr-step="4"><span>4</span><b>Onay</b><small>Randevuyu tamamlayın</small></li>
+            </ol>
+
+            <div class="zr-planner">
+                <div class="zr-planner__main">
+                    <div class="zr-section-heading">
+                        <div><span class="zr-eyebrow">Doktor seçimi</span><h2>Hangi uzmanımızla görüşmek istersiniz?</h2></div>
+                        <label class="zr-search"><span aria-hidden="true">⌕</span><input id="zr-doctor-search" type="search" placeholder="Doktor veya uzmanlık ara" autocomplete="off" /></label>
+                    </div>
+                    <div id="zr-doctor-list" class="zr-doctor-list" aria-live="polite"></div>
+
+                    <div class="zr-divider"></div>
+                    <div class="zr-date-row">
+                        <div><span class="zr-eyebrow">Tarih seçimi</span><h2>Randevu gününüz</h2></div>
+                        <div class="zr-date-controls"><button type="button" id="zr-date-prev" aria-label="Önceki günler">←</button><strong id="zr-date-month">—</strong><button type="button" id="zr-date-next" aria-label="Sonraki günler">→</button></div>
+                    </div>
+                    <div id="zr-date-list" class="zr-date-list"></div>
+
+                    <div class="zr-divider"></div>
+                    <div class="zr-slot-heading">
+                        <div><span class="zr-eyebrow">Saat seçimi</span><h2>Size uyan zamanı seçin</h2></div>
+                        <label class="zr-duration">Randevu süresi<select id="zr-duration-select"></select></label>
+                    </div>
+                    <div class="zr-legend" aria-label="Slot durumları">
+                        <span><i class="is-available"></i>Müsait</span><span><i class="is-busy"></i>Randevulu</span><span><i class="is-closed"></i>Çalışma dışı</span><span><i class="is-exception"></i>İstisna</span><span><i class="is-held"></i>Seçiliyor</span>
+                    </div>
+                    <div id="zr-slot-message" class="zr-empty-state">Önce doktor ve tarih seçin.</div>
+                    <div id="zr-slot-grid" class="zr-slot-grid" aria-live="polite"></div>
+                </div>
+
+                <aside class="zr-summary" aria-labelledby="zr-summary-title">
+                    <span class="zr-eyebrow">Randevu özeti</span>
+                    <h2 id="zr-summary-title">Seçiminiz</h2>
+                    <div class="zr-summary__doctor"><span id="zr-summary-avatar">Z</span><div><small>Doktor</small><strong id="zr-summary-doctor">Henüz seçilmedi</strong><p id="zr-summary-specialty">—</p></div></div>
+                    <dl class="zr-summary__details">
+                        <div><dt>Tarih</dt><dd id="zr-summary-date">—</dd></div>
+                        <div><dt>Saat</dt><dd id="zr-summary-time">—</dd></div>
+                        <div><dt>Süre</dt><dd id="zr-summary-duration">—</dd></div>
+                    </dl>
+                    <div id="zr-hold-card" class="zr-hold-card" hidden><div class="zr-hold-card__ring"><span id="zr-hold-countdown">02:00</span></div><p>Bu zaman sizin için tutuluyor.<small>Süre dolmadan onaylayın.</small></p></div>
+                    <button id="zr-confirm-button" class="zr-primary-button" type="button" disabled><span>Randevuyu onayla</span><b aria-hidden="true">→</b></button>
+                    <p class="zr-summary__note"><span aria-hidden="true">◇</span> Bu çalışma müşteri değerlendirmesi için hazırlanmış prototiptir.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section id="zr-staff-welcome" class="zr-staff-welcome" hidden aria-labelledby="zr-staff-title">
+            <div><span class="zr-eyebrow">Personel çalışma alanı</span><h2 id="zr-staff-title">Takviminiz hazır.</h2><p id="zr-staff-copy">Size atanmış randevuları hasta odaklı görünümde takip edebilirsiniz.</p></div>
+            <div class="zr-staff-metrics" aria-label="Takvim özeti"><span><small>Bugün</small><strong id="zr-staff-today">0</strong></span><span><small>Yaklaşan</small><strong id="zr-staff-upcoming">0</strong></span><span><small>İptal</small><strong id="zr-staff-cancelled">0</strong></span></div>
+            <a id="zr-staff-admin-link" class="zr-secondary-button" href="yonetim.html" hidden>Yönetim merkezini aç</a>
+        </section>
+
+        <section id="zr-portal" class="zr-portal" hidden aria-labelledby="zr-portal-title">
+            <div class="zr-portal__heading"><div><span class="zr-eyebrow">Kişisel alan</span><h2 id="zr-portal-title">Randevularım</h2></div><div class="zr-portal__actions"><label id="zr-appointment-filter-wrap" hidden>Görünüm<select id="zr-appointment-filter"><option value="upcoming">Yaklaşan</option><option value="today">Bugün</option><option value="past">Geçmiş</option><option value="cancelled">İptal</option><option value="all">Tümü</option></select></label><button type="button" class="zr-secondary-button" id="zr-new-appointment">Yeni randevu al</button></div></div>
+            <div id="zr-appointment-list" class="zr-appointment-list"></div>
+        </section>
+    </main>
+
+    <footer class="zr-footer"><span>Zilan Hastanesi • İç Randevu Statik Demosu</span><a href="../">Web demosuna dön</a></footer>
+
+    <div id="zr-auth-modal" class="zr-modal" hidden role="dialog" aria-modal="true" aria-labelledby="zr-auth-title">
+        <button class="zr-modal__backdrop" type="button" data-zr-close aria-label="Giriş penceresini kapat"></button>
+        <div class="zr-modal__panel">
+            <button class="zr-modal__close" type="button" data-zr-close aria-label="Kapat">×</button>
+            <span class="zr-kicker"><i aria-hidden="true"></i> Zilan İç Randevu</span>
+            <h2 id="zr-auth-title">Demo hesabıyla devam edin.</h2><p id="zr-auth-copy">Bu alan yalnız sentetik demo hesabını kullanır; gerçek kullanıcı bilgisi veya parola girmeyin.</p>
+            <div class="zr-auth-tabs"><button type="button" class="is-active" data-zr-auth-tab="login">Giriş yap</button><button type="button" data-zr-auth-tab="register">Hasta hesabı oluştur</button></div>
+            <form id="zr-login-form" class="zr-form">
+                <label>Demo kullanıcı adı<input name="username" value="demo-hasta" readonly required /></label>
+                <label>Demo kodu<input name="password" value="demo1234" readonly required /></label>
+                <button class="zr-primary-button" type="submit"><span>Giriş yap</span><b aria-hidden="true">→</b></button>
+            </form>
+            <form id="zr-register-form" class="zr-form" hidden>
+                <label>Demo ad soyad<input name="displayName" value="Demo Hasta" readonly required /></label>
+                <label>Demo kullanıcı adı<input name="username" value="demo-hasta" readonly minlength="4" required /></label>
+                <label>Demo kodu<input name="password" value="demo1234" readonly minlength="8" required /></label>
+                <button class="zr-primary-button" type="submit"><span>Hesabımı oluştur</span><b aria-hidden="true">→</b></button>
+            </form>
+            <p class="zr-demo-hint">Personel hesabı ve parola işlemleri bu kamuya açık statik demoda kapalıdır.</p>
+        </div>
+    </div>
+
+    <div id="zr-password-modal" class="zr-modal" hidden role="dialog" aria-modal="true" aria-labelledby="zr-password-title" aria-describedby="zr-password-copy">
+        <div class="zr-modal__backdrop" aria-hidden="true"></div>
+        <div class="zr-modal__panel zr-modal__panel--compact">
+            <span class="zr-kicker"><i aria-hidden="true"></i> Statik demo</span><h2 id="zr-password-title">Parola işlemleri kapalıdır.</h2><p id="zr-password-copy">Bu kamuya açık demoda gerçek parola kabul edilmez veya saklanmaz.</p>
+            <form id="zr-password-form" class="zr-form"><label>Demo kodu<input name="newPassword" value="demo1234" readonly minlength="8" required /></label><button class="zr-primary-button" type="submit"><span>Demoya dön</span><b aria-hidden="true">→</b></button><button id="zr-password-logout" class="zr-link-button" type="button">Oturumu kapat</button></form>
+        </div>
+    </div>
+
+    <div id="zr-confirm-modal" class="zr-modal" hidden role="dialog" aria-modal="true" aria-labelledby="zr-confirm-title" aria-describedby="zr-confirm-copy">
+        <button class="zr-modal__backdrop" type="button" data-zr-confirm-cancel aria-label="İşlem onayını kapat"></button>
+        <div class="zr-modal__panel zr-modal__panel--compact">
+            <button class="zr-modal__close" type="button" data-zr-confirm-cancel aria-label="Kapat">×</button>
+            <span class="zr-kicker"><i aria-hidden="true"></i> İşlem onayı</span>
+            <h2 id="zr-confirm-title">Devam edilsin mi?</h2>
+            <p id="zr-confirm-copy">Bu işlemi onaylamanız gerekiyor.</p>
+            <div class="zr-confirm-actions">
+                <button id="zr-confirm-cancel" class="zr-secondary-button" type="button" data-zr-confirm-cancel>Vazgeç</button>
+                <button id="zr-confirm-accept" class="zr-primary-button" type="button"><span>Onayla</span><b aria-hidden="true">→</b></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="zr-toast" class="zr-toast" role="status" aria-live="polite" hidden></div>
+    <script src="demo-api.js?v=20260812-01"></script>
+    <script src="app.js?v=20260812-10"></script>
+</body>
+</html>
